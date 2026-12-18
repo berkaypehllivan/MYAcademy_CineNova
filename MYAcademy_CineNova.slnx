@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CineNova.BusinessLayer/CineNova.BusinessLayer.csproj" Id="5f1bb8b2-9c8b-4140-a363-ff29d4dc6863" />
+  <Project Path="CineNova.DataAccessLayer/CineNova.DataAccessLayer.csproj" Id="12b8289c-549f-4daf-b8f5-375750bb44ca" />
+  <Project Path="CineNova.EntityLayer/CineNova.EntityLayer.csproj" />
+  <Project Path="CineNova.PresentationLayer/CineNova.PresentationLayer.csproj" Id="28bbc3f2-4c7b-4844-920c-dc35ad9a4194" />
+</Solution>
