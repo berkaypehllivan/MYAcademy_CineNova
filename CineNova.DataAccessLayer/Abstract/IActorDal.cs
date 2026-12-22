@@ -2,6 +2,6 @@
 
 namespace CineNova.DataAccessLayer.Abstract;
 
-internal interface IActorDal : IGenericDal<Actor>
+public interface IActorDal : IGenericDal<Actor>
 {
 }

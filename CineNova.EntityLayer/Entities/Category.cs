@@ -6,4 +6,5 @@ public class Category
     public string CategoryName { get; set; }
     public string Icon { get; set; }
     public bool IsActive { get; set; }
+    public List<Movie> Movies { get; set; }
 }

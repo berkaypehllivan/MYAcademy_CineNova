@@ -7,7 +7,7 @@ public class MovieContext : DbContext
 {
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSqlServer("Server=.\\SQLEXPRESS; initial catalog=CineNovaDb; integrated security=true; trust server sertificate=true");
+        optionsBuilder.UseSqlServer("Server=.\\SQLEXPRESS; initial catalog=CineNovaDb; integrated security=true; trust server certificate=true");
     }
 
     public DbSet<Category> Categories { get; set; }
