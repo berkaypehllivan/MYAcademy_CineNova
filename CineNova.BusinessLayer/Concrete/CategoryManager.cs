@@ -1,27 +1,25 @@
 ﻿using CineNova.BusinessLayer.Abstract;
 using CineNova.DataAccessLayer.Abstract;
 using CineNova.EntityLayer.Entities;
+using FluentValidation;
 
 namespace CineNova.BusinessLayer.Concrete;
 
 public class CategoryManager : ICategoryService
 {
     private readonly ICategoryDal _categoryDal;
+    private readonly IValidator<Category> _validator;
 
-    public CategoryManager(ICategoryDal categoryDal)
+    public CategoryManager(ICategoryDal categoryDal, IValidator<Category> validator)
     {
         _categoryDal = categoryDal;
+        _validator = validator;
     }
 
     public void TCreate(Category entity)
     {
-        if (entity.CategoryName is not null && entity.CategoryName.Length > 0 && entity.Icon is not "")
-            _categoryDal.Create(entity);
-        else
-        {
-
-        }
-
+        _validator.ValidateAndThrow(entity);
+        _categoryDal.Create(entity);
     }
 
     public void TDelete(int id)
@@ -46,7 +44,7 @@ public class CategoryManager : ICategoryService
 
     public void TUpdate(Category entity)
     {
-        if(entity.Icon is not null && entity.CategoryName is not null && entity.CategoryName.Length > 2)
+        if (entity.Icon is not null && entity.CategoryName is not null && entity.CategoryName.Length > 2)
             _categoryDal.Update(entity);
         else
         {

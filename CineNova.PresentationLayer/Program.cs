@@ -1,15 +1,28 @@
+using CineNova.BusinessLayer.Abstract;
+using CineNova.BusinessLayer.Concrete;
+using CineNova.BusinessLayer.ValidationRules;
+using CineNova.DataAccessLayer.Abstract;
+using CineNova.DataAccessLayer.Context;
+using CineNova.DataAccessLayer.EntityFramework;
+using CineNova.EntityLayer.Entities;
+using FluentValidation;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+builder.Services.AddDbContext<MovieContext>();
+
+builder.Services.AddScoped<ICategoryService, CategoryManager>();
+builder.Services.AddScoped<ICategoryDal, EfCategoryDal>();
+
+builder.Services.AddScoped<IValidator<Category>, CategoryValidator>();
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
