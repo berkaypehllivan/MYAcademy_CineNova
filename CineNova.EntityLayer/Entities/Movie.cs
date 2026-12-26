@@ -15,6 +15,7 @@ public class Movie
     public decimal MovieImdbRating { get; set; }
     public string MovieAgeRating { get; set; }
     public string MovieLanguage { get; set; }
+    public string MovieCountry { get; set; }
     public decimal? MovieBudget { get; set; }
     public decimal? MovieBoxOffice { get; set; }
     public bool MovieIsFeatured { get; set; }

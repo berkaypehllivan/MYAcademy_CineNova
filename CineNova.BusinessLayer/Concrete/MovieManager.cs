@@ -1,20 +1,23 @@
 ﻿using CineNova.BusinessLayer.Abstract;
 using CineNova.DataAccessLayer.Abstract;
 using CineNova.EntityLayer.Entities;
+using FluentValidation;
 
 namespace CineNova.BusinessLayer.Concrete;
 
 public class MovieManager : IMovieService
 {
     private readonly IMovieDal _movieDal;
-
-    public MovieManager(IMovieDal movieDal)
+    private readonly IValidator<Movie> _validator;
+    public MovieManager(IMovieDal movieDal, IValidator<Movie> validator)
     {
         _movieDal = movieDal;
+        _validator = validator;
     }
 
     public void TCreate(Movie entity)
     {
+        _validator.ValidateAndThrow(entity);
         _movieDal.Create(entity);
     }
 
@@ -26,6 +29,11 @@ public class MovieManager : IMovieService
     public List<Movie> TGetAll()
     {
         return _movieDal.GetAll();
+    }
+
+    public List<Movie> TGetAllMoviesWithCategory()
+    {
+        return _movieDal.GetAllMoviesWithCategory();
     }
 
     public Movie TGetById(int id)

@@ -137,6 +137,10 @@ namespace CineNova.DataAccessLayer.Migrations
                     b.Property<decimal?>("MovieBudget")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<string>("MovieCountry")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("MovieDescription")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
