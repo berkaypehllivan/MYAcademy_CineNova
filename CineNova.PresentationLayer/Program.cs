@@ -17,7 +17,12 @@ builder.Services.AddScoped<ICategoryDal, EfCategoryDal>();
 builder.Services.AddScoped<IMovieService, MovieManager>();
 builder.Services.AddScoped<IMovieDal, EfMovieDal>();
 
+builder.Services.AddScoped<ISeriesService, SeriesManager>();
+builder.Services.AddScoped<ISeriesDal, EfSeriesDal>();
+
 builder.Services.AddScoped<IValidator<Category>, CategoryValidator>();
+builder.Services.AddScoped<IValidator<Movie>, MovieValidator>();
+builder.Services.AddScoped<IValidator<Series>, SeriesValidator>();
 
 builder.Services.AddControllersWithViews();
 

@@ -22,6 +22,8 @@ public class MovieController : Controller
         var values = _movieService.TGetAll();
         return View(values);
     }
+
+    [HttpGet]
     public IActionResult CreateMovie()
     {
         ViewBag.Categories = _categoryService.TGetAll()
